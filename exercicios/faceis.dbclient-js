@@ -1,0 +1,68 @@
+// Active: 1796226442504@@ManoBodes@null@teste
+
+//ex01
+db('sample_mflix').collection('movies').find({});
+
+//ex02
+db('sample_mflix').collection('movies').find(
+  {},
+  { title: 1, year: 1 }
+);
+
+//ex03
+db('sample_mflix').collection('movies').find({ year: 2000 });
+
+//ex04
+db('sample_mflix').collection('movies').find({ year: { $gt: 2010 } });
+
+//ex05
+db('sample_mflix').collection('movies').find({ genres: "Action" });
+
+//ex06
+db('sample_mflix').collection('movies').find({ runtime: { $gt: 120 } });
+
+//ex07
+db('sample_mflix').collection('movies').find({}).limit(10);
+
+//ex08
+db('sample_mflix').collection('movies').find({}).skip(10);
+
+//ex09
+db('sample_mflix').collection('movies').find({ year: { $ne: null } }).sort({ year: 1 });
+
+//ex10
+db('sample_mflix').collection('movies').find({ year: { $ne: null } }).sort({ year: -1 });
+
+//ex11
+db('sample_mflix').collection('movies').find({ title: { $regex: /Star/i } });
+
+//ex12
+db('sample_mflix').collection('movies').countDocuments({});
+
+//ex13
+db('sample_mflix').collection('movies').countDocuments({ genres: "Comedy" });
+
+//ex14
+db('sample_mflix').collection('movies').find({
+  $expr: { $gt: [{ $size: { $ifNull: ["$genres", []] } }, 2] }
+});
+
+//ex15
+db('sample_mflix').collection('movies').find({ "imdb.rating": { $gt: 8 } });
+
+//ex16
+db('sample_mflix').collection('movies').find({ "imdb.rating": null });
+
+//ex17
+db('sample_mflix').collection('movies').find({ year: { $gte: 1990, $lte: 2000 } });
+
+//ex18
+db('sample_mflix').collection('movies').find({ languages: "English" });
+
+//ex19
+db('sample_mflix').collection('movies').find({
+  $expr: { $gt: [{ $size: { $ifNull: ["$languages", []] } }, 1] }
+});
+
+//ex20
+db('sample_mflix').collection('movies').find({ directors: "Steven Spielberg" });
