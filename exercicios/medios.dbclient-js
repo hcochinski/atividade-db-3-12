@@ -1,0 +1,112 @@
+// Active: 1796226442504@@ManoBodes@null@teste
+
+//ex01
+db('sample_mflix').collection('movies').find({
+  $expr: { $gt: [{ $size: { $ifNull: ["$cast", []] } }, 3] }
+});
+
+//ex02
+db('sample_mflix').collection('movies').aggregate([
+  {
+    $project: {
+      title: 1,
+      ator_1: { $arrayElemAt: ["$cast", 0] },
+      ator_2: { $arrayElemAt: ["$cast", 1] },
+      ator_3: { $arrayElemAt: ["$cast", 2] }
+    }
+  }
+]);
+
+//ex03
+db('sample_mflix').collection('movies').find({ cast: "Tom Hanks" });
+
+//ex04
+db('sample_mflix').collection('movies').find({
+  $expr: { $gte: [{ $size: { $ifNull: ["$countries", []] } }, 2] }
+});
+
+//ex05
+db('sample_mflix').collection('movies').find({ "awards.wins": { $gt: 5 } });
+
+//ex06
+db('sample_mflix').collection('movies').aggregate([
+  {
+    $project: {
+      title: 1,
+      totalGeneros: { $size: { $ifNull: ["$genres", []] } }
+    }
+  }
+]);
+
+//ex07
+db('sample_mflix').collection('movies').find({ "imdb.votes": { $gt: 10000 } });
+
+//ex08
+db('sample_mflix').collection('movies').find({ "tomatoes.viewer.rating": { $gt: 4 } });
+
+//ex09
+db('sample_mflix').collection('movies').find(
+  {},
+  { title: 1, genres: 1, rating: "$imdb.rating" }
+);
+
+//ex10
+db('sample_mflix').collection('movies').aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "_id",
+      foreignField: "movie_id",
+      as: "comentarios"
+    }
+  },
+  {
+    $project: {
+      title: 1,
+      totalComentarios: { $size: "$comentarios" }
+    }
+  },
+  { $match: { totalComentarios: { $gt: 2 } } }
+]);
+
+//ex11
+db('sample_mflix').collection('comments').find({ email: "john_doe@gmail.com" });
+
+//ex12
+db('sample_mflix').collection('movies').find(
+  { "imdb.rating": { $ne: null } },
+  { title: 1, "imdb.rating": 1, year: 1 }
+).sort({ "imdb.rating": -1, year: -1 });
+
+//ex13
+db('sample_mflix').collection('movies').find({ runtime: { $gte: 90, $lte: 120 } });
+
+//ex14
+db('sample_mflix').collection('movies').find({ "awards.wins": { $gte: 1 } });
+
+//ex15
+db('sample_mflix').collection('movies').find({ title: { $regex: /^The/ } });
+
+//ex16
+db('sample_mflix').collection('movies').find({ genres: { $ne: "Horror" } });
+
+//ex17
+db('sample_mflix').collection('movies').find({
+  $expr: { $gt: [{ $size: { $ifNull: ["$directors", []] } }, 2] }
+});
+
+//ex18
+db('sample_mflix').collection('movies').find({ languages: "Spanish" });
+
+//ex19
+db('sample_mflix').collection('movies').aggregate([
+  { $unwind: "$genres" },
+  { $group: { _id: "$genres", total: { $sum: 1 } } },
+  { $sort: { total: -1 } }
+]);
+
+//ex20
+db('sample_mflix').collection('movies').find(
+  { "imdb.rating": { $ne: null } },
+  { title: 1, "imdb.rating": 1 }
+).sort({ "imdb.rating": -1 }).limit(5);
