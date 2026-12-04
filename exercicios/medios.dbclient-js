@@ -1,4 +1,4 @@
-// Active: 1796226442504@@ManoBodes@null@teste
+
 
 //ex01
 db('sample_mflix').collection('movies').find({
